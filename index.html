@@ -67,6 +67,7 @@
   *{ margin:0; padding:0; box-sizing:border-box; }
 
   html{ scroll-behavior:smooth; }
+  @supports (overflow: clip){ html{ overflow-x: clip; } }
 
   body{
     background:
@@ -391,12 +392,13 @@
   @keyframes blink{ 50%{ opacity:0; } }
 
   /* ---------- scroll reveal ---------- */
-  h2.section-title, .service, .project, .contact-panel, .about-grid > div, .terminal-panel, .feature-card{
+  h2.section-title, .service, .project, .contact-panel, .about-grid > div, .terminal-panel, .feature-card, .tl-item, .stack-col, .stack-ticker{
     opacity:0; transform: translateY(22px);
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
   h2.section-title.visible, .service.visible, .project.visible,
-  .contact-panel.visible, .about-grid > div.visible, .terminal-panel.visible, .feature-card.visible{
+  .contact-panel.visible, .about-grid > div.visible, .terminal-panel.visible, .feature-card.visible,
+  .tl-item.visible, .stack-col.visible, .stack-ticker.visible{
     opacity:1; transform: translateY(0);
   }
 
@@ -484,13 +486,120 @@
     .footer-grid{ grid-template-columns:1fr; gap:28px; }
     .footer-bottom{ flex-direction:column; align-items:flex-start; }
   }
+
+  /* ========== v2: console ao vivo ========== */
+
+  /* barra de progresso de scroll (sinal) */
+  .scroll-progress{
+    position:fixed; top:0; left:0; height:2px; width:0%; z-index:200;
+    background: linear-gradient(90deg, var(--cyan), var(--amber));
+    box-shadow: 0 0 10px rgba(95,208,208,0.6);
+    transition: width 0.1s linear;
+  }
+
+  /* nav: item da seção atual */
+  .navbar .nav-links a.active{ color: var(--cyan); }
+  .navbar .nav-links a{ position:relative; }
+  .navbar .nav-links a.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px;
+    background: var(--cyan); box-shadow:0 0 6px var(--cyan);
+  }
+
+  /* spotlight que segue o cursor (painéis) */
+  .spot{ position:relative; }
+  .spot::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; z-index:0;
+    background: radial-gradient(380px circle at var(--mx,50%) var(--my,50%), rgba(95,208,208,0.08), transparent 45%);
+    opacity:0; transition:opacity .3s ease; pointer-events:none;
+  }
+  .spot:hover::before{ opacity:1; }
+  .spot > *{ position:relative; z-index:1; }
+
+  /* telemetria no statusbar */
+  .statusbar .spark{ display:flex; align-items:flex-end; gap:2px; height:14px; margin-left:4px; }
+  .statusbar .spark i{ width:2px; background:var(--cyan); opacity:.55; border-radius:1px; transition:height .25s ease; }
+  .statusbar .reqs{ color: var(--muted); }
+  .statusbar .reqs b{ color: var(--cyan); font-weight:600; }
+
+  /* fundo animado do hero: scanline + drift do grid */
+  .hero-bg{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .hero-bg .grid-drift{
+    position:absolute; inset:-2px;
+    background-image:
+      linear-gradient(to right, rgba(95,208,208,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(95,208,208,0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 70% 55% at 30% 0%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 30% 0%, #000 30%, transparent 75%);
+    animation: gridDrift 18s linear infinite;
+  }
+  @keyframes gridDrift{ from{ background-position:0 0; } to{ background-position:0 44px; } }
+  .hero-bg .scan{
+    position:absolute; left:0; right:0; height:120px;
+    background: linear-gradient(to bottom, transparent, rgba(95,208,208,0.045), transparent);
+    animation: scanMove 7s linear infinite;
+  }
+  @keyframes scanMove{ 0%{ top:-20%; } 100%{ top:110%; } }
+  .hero > *{ position:relative; z-index:1; }
+
+  /* sparkline de "carga" nos serviços (skills) */
+  .service .load{ display:flex; align-items:flex-end; gap:2px; height:16px; }
+  .service .load i{ width:3px; height:100%; transform-origin:bottom; background: var(--cyan); opacity:.4; border-radius:1px; animation: loadPulse 2.4s ease-in-out infinite; }
+  .service .load i:nth-child(2){ animation-delay:.35s; } .service .load i:nth-child(3){ animation-delay:.7s; }
+  .service .load i:nth-child(4){ animation-delay:.2s; } .service .load i:nth-child(5){ animation-delay:.9s; }
+  @keyframes loadPulse{ 0%,100%{ transform:scaleY(.35);} 50%{ transform:scaleY(1);} }
+  .service{ grid-template-columns: 20px 1fr auto auto; }
+  @media (max-width:720px){ .service{ grid-template-columns:16px 1fr; } .service .load{ display:none; } }
+
+  /* métricas nos cards de projeto */
+  .project .metrics{ display:flex; gap:18px; flex-wrap:wrap; margin-top:16px; }
+  .project .metric{ font-family: var(--mono); }
+  .project .metric .mv{ color:#fff; font-size:17px; font-weight:600; }
+  .project .metric .mk{ color: var(--muted); font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; display:block; }
+
+  /* seção trajetória (timeline) */
+  .timeline{ position:relative; margin-top:10px; }
+  .timeline::before{ content:""; position:absolute; left:7px; top:4px; bottom:4px; width:1px; background: linear-gradient(var(--cyan), var(--amber), transparent); }
+  .tl-item{ position:relative; padding:0 0 30px 40px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item .tl-dot{ position:absolute; left:2px; top:4px; width:12px; height:12px; border-radius:50%; background: var(--bg); border:2px solid var(--cyan); box-shadow:0 0 8px rgba(95,208,208,0.5); }
+  .tl-item .tl-when{ font-family: var(--mono); font-size:11.5px; color: var(--amber); letter-spacing:0.03em; }
+  .tl-item .tl-role{ font-family: var(--display); font-size:16.5px; color:#fff; font-weight:600; margin-top:3px; }
+  .tl-item .tl-org{ font-family: var(--mono); font-size:12px; color: var(--cyan); margin-top:2px; }
+  .tl-item .tl-desc{ color: var(--muted); font-size:14px; margin-top:8px; max-width:600px; }
+
+  /* seção stack: ticker de processos */
+  .stack-ticker{ overflow:hidden; border:1px solid var(--border); border-radius:4px; background: var(--panel); }
+  .stack-ticker .track{ display:flex; gap:0; width:max-content; animation: tick 28s linear infinite; }
+  .stack-ticker:hover .track{ animation-play-state: paused; }
+  .stack-ticker .chip{
+    display:flex; align-items:center; gap:9px; padding:16px 26px; white-space:nowrap;
+    font-family: var(--mono); font-size:13px; color: var(--text); border-right:1px solid var(--border);
+  }
+  .stack-ticker .chip .pid{ color: var(--muted); font-size:11px; }
+  .stack-ticker .chip .st{ width:6px; height:6px; border-radius:50%; background: var(--green); box-shadow:0 0 5px var(--green); }
+  @keyframes tick{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  .stack-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:20px; }
+  .stack-col{ border:1px solid var(--border); border-radius:4px; background: var(--panel); padding:20px 22px; }
+  .stack-col h4{ font-family: var(--mono); font-size:11px; color: var(--amber); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+  .stack-col .items{ display:flex; flex-wrap:wrap; gap:8px; }
+  .stack-col .items span{ font-family: var(--mono); font-size:12px; color: var(--cyan); border:1px solid var(--border-bright); padding:5px 11px; border-radius:2px; }
+  @media (max-width:720px){ .stack-grid{ grid-template-columns:1fr; } }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-bg .grid-drift, .hero-bg .scan, .service .load i, .stack-ticker .track{ animation:none !important; }
+    .scroll-progress{ transition:none; }
+  }
 </style>
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <noscript>
   <style>
-    h2.section-title, .service, .project, .contact-panel, .about-grid > div, .terminal-panel, .feature-card{
+    h2.section-title, .service, .project, .contact-panel, .about-grid > div, .terminal-panel, .feature-card, .tl-item, .stack-col, .stack-ticker{
       opacity:1 !important; transform:none !important;
     }
     .terminal-panel, #terminal .terminal-hint{ display:none; }
@@ -505,13 +614,18 @@
     <span class="env">env: production</span>
     <span class="sep">/</span>
     <span class="region">region: br-ma-1</span>
+    <span class="sep">/</span>
+    <span class="reqs">req/s <b id="reqs">0</b></span>
+    <span class="spark" id="spark" aria-hidden="true"></span>
     <span class="uptime" id="uptime">uptime 00:00:00</span>
   </div>
   <nav class="navbar">
     <div class="logo">JG<span class="blip">_</span></div>
     <div class="nav-links">
       <a href="#about">sobre</a>
+      <a href="#trajetoria">trajetória</a>
       <a href="#skills">skills</a>
+      <a href="#stack">stack</a>
       <a href="#projects">projetos</a>
       <a href="#terminal">terminal</a>
       <a href="#contact">contato</a>
@@ -523,6 +637,7 @@
 <div class="wrap">
 
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><div class="grid-drift"></div><div class="scan"></div></div>
     <div class="boot-log" id="bootLog"></div>
     <h1>João Guilherme<br><span class="accent">defende o que roda.</span></h1>
     <div class="role">whoami &mdash; sysadmin windows / automação / cibersegurança</div>
@@ -591,26 +706,110 @@
     </div>
   </section>
 
+  <section id="trajetoria">
+    <div class="eyebrow">trajetória</div>
+    <h2 class="section-title">De chamado resolvido a script rodando sozinho</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-when">2026 — foco atual</div>
+        <div class="tl-role">Automação & Cibersegurança</div>
+        <div class="tl-org">portfólio próprio · open source</div>
+        <p class="tl-desc">Transformo a experiência de infraestrutura em ferramentas: auditoria de Active Directory (ADShield), detecção como código em Wazuh/Sigma, caça a ameaças e automação de rotinas em Python e PowerShell. Mirando vagas de Infra Windows e SOC / Blue Team.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-when">2024 – 2026</div>
+        <div class="tl-role">Suporte Técnico N1 &amp; N2</div>
+        <div class="tl-org">FIXTELL</div>
+        <p class="tl-desc">Atendimento e troubleshooting de infraestrutura Windows, administração de usuários e acessos, e resolução de incidentes do dia a dia — onde comecei a transformar tarefa repetitiva em script pra não fazer duas vezes a mesma coisa.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="skills">
     <div class="eyebrow">competências</div>
     <h2 class="section-title">systemctl status --all</h2>
 
     <div class="service-group">
       <div class="group-label">automação & scripting</div>
-      <div class="service"><span class="dot"></span><div><div class="name">Python</div><div class="desc">pipelines de ETL, integração com APIs, geração de relatórios</div></div><span class="status">ACTIVE</span></div>
-      <div class="service"><span class="dot"></span><div><div class="name">PowerShell</div><div class="desc">coleta de dados de sistema, tarefas agendadas, administração Windows</div></div><span class="status">ACTIVE</span></div>
-      <div class="service"><span class="dot"></span><div><div class="name">Batch / Scheduled Tasks</div><div class="desc">orquestração e agendamento de execução no Windows</div></div><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">Python</div><div class="desc">pipelines de ETL, integração com APIs, geração de relatórios</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">PowerShell</div><div class="desc">coleta de dados de sistema, tarefas agendadas, administração Windows</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">Batch / Scheduled Tasks</div><div class="desc">orquestração e agendamento de execução no Windows</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
     </div>
 
     <div class="service-group">
       <div class="group-label">cibersegurança</div>
-      <div class="service"><span class="dot"></span><div><div class="name">Hardening de ambientes Windows</div><div class="desc">políticas de segurança, redução de superfície de ataque</div></div><span class="status">ACTIVE</span></div>
-      <div class="service"><span class="dot"></span><div><div class="name">Monitoramento de eventos</div><div class="desc">análise de logs de segurança, detecção de padrões suspeitos</div></div><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">Hardening de ambientes Windows</div><div class="desc">políticas de segurança, redução de superfície de ataque</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">Detecção & SIEM</div><div class="desc">regras Wazuh e Sigma, análise de logs, caça a ameaças</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">MITRE ATT&CK</div><div class="desc">mapeamento de técnicas de ataque nas detecções e auditorias</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">Active Directory</div><div class="desc">auditoria de segurança, higiene de contas e grupos privilegiados</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+    </div>
+
+    <div class="service-group">
+      <div class="group-label">infra & devops</div>
+      <div class="service"><span class="dot"></span><div><div class="name">Windows Server</div><div class="desc">administração, serviços, Active Directory, GPO</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">Docker & CI/CD</div><div class="desc">containers e pipelines no GitHub Actions</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">Git / GitHub</div><div class="desc">versionamento, revisão e automação de repositórios</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
     </div>
 
     <div class="service-group">
       <div class="group-label">dados</div>
-      <div class="service"><span class="dot"></span><div><div class="name">SQL</div><div class="desc">modelagem, consultas analíticas, organização de dados de infra</div></div><span class="status">ACTIVE</span></div>
+      <div class="service"><span class="dot"></span><div><div class="name">SQL</div><div class="desc">modelagem, consultas analíticas, organização de dados de infra</div></div><span class="load"><i></i><i></i><i></i><i></i><i></i></span><span class="status">ACTIVE</span></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="eyebrow">stack</div>
+    <h2 class="section-title">ps aux — o que está sempre rodando</h2>
+
+    <div class="stack-ticker">
+      <div class="track">
+        <span class="chip"><span class="st"></span>python <span class="pid">pid 1042</span></span>
+        <span class="chip"><span class="st"></span>powershell <span class="pid">pid 1180</span></span>
+        <span class="chip"><span class="st"></span>sql <span class="pid">pid 1205</span></span>
+        <span class="chip"><span class="st"></span>java <span class="pid">pid 1333</span></span>
+        <span class="chip"><span class="st"></span>docker <span class="pid">pid 1407</span></span>
+        <span class="chip"><span class="st"></span>git <span class="pid">pid 1510</span></span>
+        <span class="chip"><span class="st"></span>wazuh <span class="pid">pid 1622</span></span>
+        <span class="chip"><span class="st"></span>sigma <span class="pid">pid 1699</span></span>
+        <span class="chip"><span class="st"></span>active-directory <span class="pid">pid 1750</span></span>
+        <span class="chip"><span class="st"></span>fastapi <span class="pid">pid 1812</span></span>
+        <span class="chip"><span class="st"></span>sysmon <span class="pid">pid 1904</span></span>
+        <span class="chip"><span class="st"></span>github-actions <span class="pid">pid 2001</span></span>
+        <!-- duplicado para loop contínuo -->
+        <span class="chip"><span class="st"></span>python <span class="pid">pid 1042</span></span>
+        <span class="chip"><span class="st"></span>powershell <span class="pid">pid 1180</span></span>
+        <span class="chip"><span class="st"></span>sql <span class="pid">pid 1205</span></span>
+        <span class="chip"><span class="st"></span>java <span class="pid">pid 1333</span></span>
+        <span class="chip"><span class="st"></span>docker <span class="pid">pid 1407</span></span>
+        <span class="chip"><span class="st"></span>git <span class="pid">pid 1510</span></span>
+        <span class="chip"><span class="st"></span>wazuh <span class="pid">pid 1622</span></span>
+        <span class="chip"><span class="st"></span>sigma <span class="pid">pid 1699</span></span>
+        <span class="chip"><span class="st"></span>active-directory <span class="pid">pid 1750</span></span>
+        <span class="chip"><span class="st"></span>fastapi <span class="pid">pid 1812</span></span>
+        <span class="chip"><span class="st"></span>sysmon <span class="pid">pid 1904</span></span>
+        <span class="chip"><span class="st"></span>github-actions <span class="pid">pid 2001</span></span>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h4>linguagens</h4>
+        <div class="items"><span>Python</span><span>PowerShell</span><span>SQL</span><span>Java</span><span>Bash</span></div>
+      </div>
+      <div class="stack-col">
+        <h4>segurança</h4>
+        <div class="items"><span>Wazuh</span><span>Sigma</span><span>MITRE ATT&amp;CK</span><span>Sysmon</span><span>Hardening</span><span>Pentest</span></div>
+      </div>
+      <div class="stack-col">
+        <h4>infra &amp; devops</h4>
+        <div class="items"><span>Windows Server</span><span>Active Directory</span><span>Docker</span><span>Git</span><span>CI/CD</span><span>VirtualBox</span></div>
+      </div>
+      <div class="stack-col">
+        <h4>dados &amp; apis</h4>
+        <div class="items"><span>FastAPI</span><span>REST</span><span>SQLite</span><span>Pandas</span><span>ReportLab</span></div>
+      </div>
     </div>
   </section>
 
@@ -624,6 +823,11 @@
         <div class="tags"><span class="tag">blue team</span></div>
       </div>
       <p>Auditoria somente-leitura de segurança do Active Directory em PowerShell: 16 verificações mapeadas no MITRE ATT&amp;CK, nota de 0 a 100 e relatório HTML do que corrigir primeiro. Modo offline, testes Pester e CI no GitHub Actions.</p>
+      <div class="metrics">
+        <div class="metric"><span class="mv">16</span><span class="mk">verificações</span></div>
+        <div class="metric"><span class="mv">0–100</span><span class="mk">nota de risco</span></div>
+        <div class="metric"><span class="mv">38</span><span class="mk">testes Pester</span></div>
+      </div>
       <div class="stack"><span>PowerShell</span><span>Active Directory</span><span>MITRE ATT&amp;CK</span><span>Pester</span><span>CI</span></div>
     </a>
 
@@ -633,6 +837,11 @@
         <div class="tags"><span class="tag">detecção</span></div>
       </div>
       <p>Detecção como código para 9 ataques de Active Directory (Kerberoasting, DCSync, AS-REP Roasting…), cada um como regra Wazuh e em Sigma, mapeado no MITRE ATT&amp;CK. Testado no CI contra logs de ataque e logs benignos.</p>
+      <div class="metrics">
+        <div class="metric"><span class="mv">9</span><span class="mk">detecções</span></div>
+        <div class="metric"><span class="mv">2</span><span class="mk">formatos (Wazuh+Sigma)</span></div>
+        <div class="metric"><span class="mv">25</span><span class="mk">testes no CI</span></div>
+      </div>
       <div class="stack"><span>Wazuh</span><span>Sigma</span><span>MITRE ATT&amp;CK</span><span>Docker</span><span>CI</span></div>
     </a>
 
@@ -676,7 +885,7 @@
   <section id="terminal">
     <div class="eyebrow">terminal</div>
     <h2 class="section-title">Não confia em mim? Pergunta você mesmo</h2>
-    <div class="terminal-panel">
+    <div class="terminal-panel spot">
       <div class="terminal-topbar">
         <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
         <span class="ttitle">visitante@jg-portfolio: ~</span>
@@ -694,7 +903,7 @@
 
   <section id="contact">
     <div class="eyebrow">contato</div>
-    <div class="contact-panel">
+    <div class="contact-panel spot">
       <div>
         <h3>Bora automatizar algo?</h3>
         <p>Aberto pra trocar ideia sobre infraestrutura, automação e segurança.</p>
@@ -757,7 +966,9 @@
       <div class="footer-col">
         <div class="fcol-title">navegação</div>
         <a href="#about">sobre</a>
+        <a href="#trajetoria">trajetória</a>
         <a href="#skills">skills</a>
+        <a href="#stack">stack</a>
         <a href="#projects">projetos</a>
         <a href="#terminal">terminal</a>
         <a href="#contact">contato</a>
@@ -819,10 +1030,32 @@
       }, speed);
     });
   }
+  const typedPhrases = [
+    '$ echo $OBJETIVO — automatizar tudo que for repetitivo, sem quebrar nada.',
+    '$ grep -r "funciona em produção" ./projetos',
+    '$ ./deploy.sh --com-seguranca --sem-susto',
+    '$ tail -f /var/log/curiosidade.log'
+  ];
+  async function cycleTyped(el){
+    let i = 0;
+    while (true){
+      await typeText(el, typedPhrases[i], 26);
+      await new Promise(r => setTimeout(r, 2200));
+      for (let n = el.textContent.length; n >= 0; n--){
+        el.textContent = el.textContent.slice(0, n);
+        await new Promise(r => setTimeout(r, 12));
+      }
+      await new Promise(r => setTimeout(r, 280));
+      i = (i + 1) % typedPhrases.length;
+    }
+  }
   window.addEventListener('load', () => {
-    setTimeout(() => {
-      typeText(document.getElementById('typedLine'), '$ echo $OBJETIVO — automatizar tudo que for repetitivo, sem quebrar nada.');
-    }, 2700);
+    const el = document.getElementById('typedLine');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      el.textContent = typedPhrases[0];
+      return;
+    }
+    setTimeout(() => cycleTyped(el), 2700);
   });
 
   // ---------- contagem animada das métricas ----------
@@ -846,7 +1079,7 @@
 
   // ---------- scroll reveal ----------
   const revealTargets = document.querySelectorAll(
-    'h2.section-title, .service, .project, .contact-panel, .about-grid > div, .terminal-panel, .feature-card'
+    'h2.section-title, .service, .project, .contact-panel, .about-grid > div, .terminal-panel, .feature-card, .tl-item, .stack-col, .stack-ticker'
   );
   if ('IntersectionObserver' in window){
     const revealObserver = new IntersectionObserver((entries) => {
@@ -992,6 +1225,66 @@
   });
 
   document.getElementById('terminal').addEventListener('click', () => terminalInput.focus());
+
+  // ---------- barra de progresso de scroll ----------
+  const progressBar = document.getElementById('scrollProgress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progressBar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive:true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // ---------- scrollspy: destaca a seção atual no menu ----------
+  const navLinks = Array.from(document.querySelectorAll('.navbar .nav-links a'));
+  const spySections = navLinks
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && spySections.length){
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          const id = '#' + e.target.id;
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    spySections.forEach(s => spy.observe(s));
+  }
+
+  // ---------- telemetria no statusbar (req/s + sparkline) ----------
+  (function telemetry(){
+    const spark = document.getElementById('spark');
+    const reqsEl = document.getElementById('reqs');
+    if (!spark) return;
+    const els = [];
+    for (let i = 0; i < 12; i++){
+      const b = document.createElement('i');
+      b.style.height = '4px';
+      spark.appendChild(b);
+      els.push(b);
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pulse(){
+      els.forEach(b => { b.style.height = (3 + Math.random() * 11).toFixed(0) + 'px'; });
+      if (reqsEl) reqsEl.textContent = Math.round(40 + Math.random() * 120);
+    }
+    pulse();
+    if (!reduce) setInterval(pulse, 900);
+  })();
+
+  // ---------- spotlight que segue o cursor nos painéis ----------
+  if (window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.spot').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+  }
 </script>
 
 </body>
