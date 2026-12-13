@@ -3,8 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>João Guilherme — Sysadmin & Automação</title>
-<meta name="description" content="Administrador de sistemas Windows especializado em automação Python/PowerShell, cibersegurança e dados.">
+<title>João Guilherme — Sysadmin Windows, Automação & Cibersegurança</title>
+<meta name="description" content="Administrador de sistemas Windows especializado em automação Python/PowerShell, cibersegurança (detecção, hardening, MITRE ATT&CK) e dados.">
+<meta name="author" content="João Guilherme">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="canonical" href="https://joao-guilherm-dev.github.io/portfolio/">
+
+<!-- Favicon (SVG inline, sem arquivo extra) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1a'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='30' fill='%235fd0d0'%3EJG%3C/text%3E%3C/svg%3E">
+
+<!-- Prévia do link (WhatsApp, LinkedIn, X, Discord) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://joao-guilherm-dev.github.io/portfolio/">
+<meta property="og:title" content="João Guilherme — Sysadmin Windows, Automação & Cibersegurança">
+<meta property="og:description" content="Automação em Python/PowerShell, detecção e hardening de ambientes Windows, dados. Veja os projetos.">
+<meta property="og:image" content="https://joao-guilherm-dev.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="João Guilherme — Sysadmin Windows, Automação & Cibersegurança">
+<meta name="twitter:description" content="Automação em Python/PowerShell, detecção e hardening de ambientes Windows, dados.">
+<meta name="twitter:image" content="https://joao-guilherm-dev.github.io/portfolio/og.png">
+
+<!-- Dados estruturados (Google) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "João Guilherme",
+  "jobTitle": "Administrador de Sistemas Windows",
+  "url": "https://joao-guilherm-dev.github.io/portfolio/",
+  "image": "https://joao-guilherm-dev.github.io/portfolio/og.png",
+  "address": { "@type": "PostalAddress", "addressLocality": "São Luís", "addressRegion": "MA", "addressCountry": "BR" },
+  "email": "mailto:jonhsoares2104@gmail.com",
+  "sameAs": [
+    "https://github.com/joao-guilherm-dev",
+    "https://www.linkedin.com/in/joaoguilhermdev/"
+  ],
+  "knowsAbout": ["Python", "PowerShell", "SQL", "Active Directory", "Windows Hardening", "Wazuh", "Sigma", "MITRE ATT&CK", "Automação", "Cibersegurança"]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -267,6 +307,7 @@
 
   /* ---------- projects ---------- */
   .project{
+    display:block; text-decoration:none;
     border:1px solid var(--border);
     border-radius:4px;
     padding: 30px 32px;
@@ -274,14 +315,19 @@
     background: var(--panel);
     position:relative;
     overflow:hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease;
   }
+  .project:hover{ border-color: var(--border-bright); transform: translateY(-2px); }
   .project::before{
     content:"";
     position:absolute; top:0; left:0; width:3px; height:100%;
     background: linear-gradient(var(--cyan), var(--amber));
   }
   .project .ptop{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:12px; }
-  .project h3{ font-family: var(--display); font-size:19px; color:#fff; font-weight:600; }
+  .project h3{ font-family: var(--display); font-size:19px; color:#fff; font-weight:600; display:flex; align-items:center; gap:10px; }
+  .project .repo{ font-family: var(--mono); font-size:11px; color: var(--muted); transition: color 0.2s ease; }
+  .project:hover .repo{ color: var(--cyan); }
+  .project .tags{ display:flex; gap:8px; flex-wrap:wrap; }
   .project .tag{
     font-family: var(--mono); font-size:10px; color: var(--bg);
     background: var(--amber); padding:3px 9px; border-radius:2px;
@@ -470,7 +516,7 @@
       <a href="#terminal">terminal</a>
       <a href="#contact">contato</a>
     </div>
-    <a class="cv-btn" href="curriculo_joao_guilherme.pdf" download>baixar cv &#8595;</a>
+    <a class="cv-btn" href="curriculo-joao-guilherme.pdf" download>baixar cv &#8595;</a>
   </nav>
 </div>
 
@@ -484,7 +530,7 @@
     <div class="typed-line" id="typedLine"></div>
 
     <div class="hero-stats">
-      <div class="stat"><div class="num"><span class="count" data-target="4">0</span><span class="unit">+</span></div><div class="label">projetos</div></div>
+      <div class="stat"><div class="num"><span class="count" data-target="12">0</span><span class="unit">+</span></div><div class="label">projetos open source</div></div>
       <div class="stat"><div class="num"><span class="count" data-target="4">0</span><span class="unit">+</span></div><div class="label">anos de experiência</div></div>
       <div class="stat"><div class="num"><span class="count" data-target="4">0</span></div><div class="label">linguagens</div></div>
     </div>
@@ -572,41 +618,59 @@
     <div class="eyebrow">projetos</div>
     <h2 class="section-title">O que já está em produção</h2>
 
-    <div class="project">
+    <a class="project" href="https://github.com/joao-guilherm-dev/ADShield" target="_blank" rel="noopener">
       <div class="ptop">
-        <h3>Pipeline de Monitoramento de TI</h3>
-        <span class="tag">4 estágios</span>
+        <h3>ADShield <span class="repo">ver repositório ↗</span></h3>
+        <div class="tags"><span class="tag">blue team</span></div>
       </div>
-      <p>Sistema que coleta dados via PowerShell, compara com snapshots históricos, envia pra análise via API da Claude e gera relatório em PDF automaticamente — com thresholds configuráveis, envio por e-mail e auto-instalação como tarefa agendada no Windows.</p>
-      <div class="stack"><span>Python</span><span>PowerShell</span><span>ReportLab</span><span>Claude API</span></div>
-    </div>
+      <p>Auditoria somente-leitura de segurança do Active Directory em PowerShell: 16 verificações mapeadas no MITRE ATT&amp;CK, nota de 0 a 100 e relatório HTML do que corrigir primeiro. Modo offline, testes Pester e CI no GitHub Actions.</p>
+      <div class="stack"><span>PowerShell</span><span>Active Directory</span><span>MITRE ATT&amp;CK</span><span>Pester</span><span>CI</span></div>
+    </a>
 
-    <div class="project">
+    <a class="project" href="https://github.com/joao-guilherm-dev/wazuh-ad-detections" target="_blank" rel="noopener">
       <div class="ptop">
-        <h3>SIEM Caseiro</h3>
-        <span class="tag">em planejamento</span>
+        <h3>wazuh-ad-detections <span class="repo">ver repositório ↗</span></h3>
+        <div class="tags"><span class="tag">detecção</span></div>
       </div>
-      <p>Versão focada em segurança do pipeline acima: coleta de eventos do Windows Event Viewer, armazenamento estruturado em SQL, motor de regras de detecção (força bruta, escalonamento de privilégio, horários atípicos) e alertas em tempo real.</p>
-      <div class="stack"><span>PowerShell</span><span>SQL</span><span>Python</span></div>
-    </div>
+      <p>Detecção como código para 9 ataques de Active Directory (Kerberoasting, DCSync, AS-REP Roasting…), cada um como regra Wazuh e em Sigma, mapeado no MITRE ATT&amp;CK. Testado no CI contra logs de ataque e logs benignos.</p>
+      <div class="stack"><span>Wazuh</span><span>Sigma</span><span>MITRE ATT&amp;CK</span><span>Docker</span><span>CI</span></div>
+    </a>
 
-    <div class="project">
+    <a class="project" href="https://github.com/joao-guilherm-dev/beacon-hunter" target="_blank" rel="noopener">
       <div class="ptop">
-        <h3>Scanner de Hardening (CIS Benchmark)</h3>
-        <span class="tag">segurança</span>
+        <h3>beacon-hunter <span class="repo">ver repositório ↗</span></h3>
+        <div class="tags"><span class="tag">threat hunting</span></div>
       </div>
-      <p>Script que audita servidores Windows contra um checklist de hardening — políticas de senha, serviços desnecessários rodando, portas expostas — e devolve uma pontuação de conformidade, com recomendações de correção priorizadas por risco.</p>
-      <div class="stack"><span>PowerShell</span><span>Python</span></div>
-    </div>
+      <p>Detecta beaconing de malware para servidores C2 a partir de logs de conexão (Zeek, firewall, proxy, NetFlow). Pontua cada fluxo de 0 a 100 e mapeia os achados para o MITRE ATT&amp;CK.</p>
+      <div class="stack"><span>Python</span><span>Threat Detection</span><span>MITRE ATT&amp;CK</span></div>
+    </a>
 
-    <div class="project">
+    <a class="project" href="https://github.com/joao-guilherm-dev/revshell-hunter" target="_blank" rel="noopener">
       <div class="ptop">
-        <h3>Analisador de Logs de Segurança</h3>
-        <span class="tag">segurança</span>
+        <h3>revshell-hunter <span class="repo">ver repositório ↗</span></h3>
+        <div class="tags"><span class="tag">detecção</span></div>
       </div>
-      <p>Ferramenta que varre logs do Event Viewer em busca de padrões suspeitos — tentativas de login sequenciais, criação de contas fora do horário comercial, uso incomum de privilégios — e resume tudo em um relatório priorizado por severidade.</p>
-      <div class="stack"><span>PowerShell</span><span>Python</span><span>SQL</span></div>
-    </div>
+      <p>Detecta reverse shells em hosts ao vivo ou em capturas PCAP, com regras configuráveis mapeadas ao MITRE ATT&amp;CK. Inclui regras Sigma, configuração Sysmon e queries para Splunk, Elastic e Microsoft Sentinel.</p>
+      <div class="stack"><span>Python</span><span>Sigma</span><span>Sysmon</span><span>Scapy</span></div>
+    </a>
+
+    <a class="project" href="https://github.com/joao-guilherm-dev/persistence-hunter" target="_blank" rel="noopener">
+      <div class="ptop">
+        <h3>persistence-hunter <span class="repo">ver repositório ↗</span></h3>
+        <div class="tags"><span class="tag">forense</span></div>
+      </div>
+      <p>Caçador de mecanismos de persistência no Windows: varre tarefas agendadas, serviços, chaves de Run e pontos de autostart, sinalizando o que foge do normal pra investigação.</p>
+      <div class="stack"><span>Python</span><span>Windows</span><span>DFIR</span></div>
+    </a>
+
+    <a class="project" href="https://github.com/joao-guilherm-dev/sentinel-ops-toolkit" target="_blank" rel="noopener">
+      <div class="ptop">
+        <h3>Sentinel Ops Toolkit <span class="repo">ver repositório ↗</span></h3>
+        <div class="tags"><span class="tag">automação</span></div>
+      </div>
+      <p>Ferramentas de automação e segurança para Windows: detecção de password spray (Event ID 4625), drift de configuração, integridade de arquivos (SHA-256), mini dashboard de SOC e relatório de saúde gerado com IA.</p>
+      <div class="stack"><span>PowerShell</span><span>Python</span><span>Windows</span></div>
+    </a>
   </section>
 
   <section id="terminal">
@@ -653,7 +717,11 @@
       </a>
       <a href="https://github.com/joao-guilherm-dev" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.2a11.6 11.6 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.1-.5 2V21"/></svg>
-        github.com/jonhsoares2104-commits
+        github.com/joao-guilherm-dev
+      </a>
+      <a href="https://www.linkedin.com/in/joaoguilhermdev/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7.5" y1="10.5" x2="7.5" y2="17"/><line x1="7.5" y1="7" x2="7.5" y2="7.01"/><path d="M11 17v-3.5a2.5 2.5 0 0 1 5 0V17"/><line x1="11" y1="10.5" x2="11" y2="17"/></svg>
+        linkedin.com/in/joaoguilhermdev
       </a>
     </div>
 
@@ -681,6 +749,9 @@
           <a href="mailto:jonhsoares2104@gmail.com" aria-label="Email">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           </a>
+          <a href="https://www.linkedin.com/in/joaoguilhermdev/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7.5" y1="10.5" x2="7.5" y2="17"/><line x1="7.5" y1="7" x2="7.5" y2="7.01"/><path d="M11 17v-3.5a2.5 2.5 0 0 1 5 0V17"/><line x1="11" y1="10.5" x2="11" y2="17"/></svg>
+          </a>
         </div>
       </div>
       <div class="footer-col">
@@ -700,7 +771,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> João Guilherme — build compilado à mão, sem framework</span>
-      <a class="cv-btn" href="Curriculo_Joao_Guilherme_Soares_Oliveira (1).pdf" download>baixar cv &#8595;</a>
+      <a class="cv-btn" href="curriculo-joao-guilherme.pdf" download>baixar cv &#8595;</a>
     </div>
   </div>
 </footer>
@@ -811,7 +882,7 @@
   }
 
   async function loadGithubStats(){
-    const user = 'jonhsoares2104-commits';
+    const user = 'joao-guilherm-dev';
     const el = document.getElementById('ghStats');
 
     // 1. tenta usar cache válido primeiro (evita gastar requisição à toa)
@@ -884,13 +955,17 @@
     whoami: () => 'João Guilherme — sysadmin windows / automação / cibersegurança',
     skills: () => 'Python · PowerShell · SQL · Hardening Windows · Monitoramento de eventos de segurança',
     projects: () => [
-      '1. Pipeline de Monitoramento de TI (Python, PowerShell, ReportLab, Claude API)',
-      '2. SIEM Caseiro (PowerShell, SQL, Python) — em planejamento',
-      '3. Scanner de Hardening / CIS Benchmark (PowerShell, Python)',
-      '4. Analisador de Logs de Segurança (PowerShell, Python, SQL)'
+      '1. ADShield — auditoria de segurança do Active Directory (PowerShell, MITRE, CI)',
+      '2. wazuh-ad-detections — 9 detecções de AD em Wazuh + Sigma (detection-as-code)',
+      '3. beacon-hunter — detecção de beaconing C2 (Python, MITRE ATT&CK)',
+      '4. revshell-hunter — detecção de reverse shell (Sigma, Sysmon, SIEM)',
+      '5. persistence-hunter — caçador de persistência no Windows (DFIR)',
+      '6. sentinel-ops-toolkit — automação e segurança para Windows',
+      '',
+      'github.com/joao-guilherm-dev'
     ].join('\n'),
-    contact: () => 'github.com/jonhsoares2104-commits — bora automatizar algo?',
-    github: () => { window.open('https://github.com/jonhsoares2104-commits', '_blank', 'noopener'); return 'abrindo github em nova aba...'; },
+    contact: () => 'github.com/joao-guilherm-dev — bora automatizar algo?',
+    github: () => { window.open('https://github.com/joao-guilherm-dev', '_blank', 'noopener'); return 'abrindo github em nova aba...'; },
     sudo: () => 'Permissão negada: visitante não está no arquivo sudoers. (isso foi logado 👀)'
   };
 
